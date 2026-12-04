@@ -1,6 +1,6 @@
 import { sql, eq, and, asc } from "drizzle-orm";
 import type { DbOrTx } from "@/db";
-import { ingredients, recipes, recipeLines, settings } from "@/db/schema";
+import { recipes, recipeLines, settings } from "@/db/schema";
 import { buildCatalog, type CatIngredient, type CatRecipe, type CostParams, type Catalog } from "@/lib/engine";
 import type { Ctx } from "./context";
 

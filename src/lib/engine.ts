@@ -233,6 +233,8 @@ export type PlanResult = {
   revenueTtc: Decimal;
   revenueHt: Decimal;
   margin: Decimal;
+  /** Faux si un coût est inconnu : le coût total est alors un minimum et la marge n'est pas affichée. */
+  costComplete: boolean;
   warnings: string[];
 };
 
@@ -324,15 +326,19 @@ export function planProduction(cat: Catalog, demand: { recipeId: string; quantit
     if (r.unitCost === null) warnings.push(`${r.name} : coût inconnu (prix ou rendement à compléter).`);
   }
   // Coût total = coût de revient théorique des produits demandés (les préparations portent le coût de leurs composants).
+  let costComplete = true;
   for (const d of demand) {
     const recipe = cat.recipes.get(d.recipeId);
     if (!recipe || !d.quantity) continue;
-    totalCost = totalCost.plus(costRecipe(cat, recipe.id, p, memo).totalCost.mul(d.quantity));
+    const rc = costRecipe(cat, recipe.id, p, memo);
+    if (!rc.complete) costComplete = false;
+    if (!recipe.salePriceTtc) costComplete = false;
+    totalCost = totalCost.plus(rc.totalCost.mul(d.quantity));
   }
 
   const shopping = requirements.filter((r) => !r.isPreparation && r.missing.gt(0));
   requirements.sort((a, b) => Number(a.isPreparation) - Number(b.isPreparation) || a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
-  return { requirements, toProduce: [...toProduce.values()], shopping, totalCost, revenueTtc, revenueHt, margin: revenueHt.minus(totalCost), warnings: [...new Set(warnings)] };
+  return { requirements, toProduce: [...toProduce.values()], shopping, totalCost, revenueTtc, revenueHt, margin: revenueHt.minus(totalCost), costComplete, warnings: [...new Set(warnings)] };
 }
 
 function effectiveUnit(ing: CatIngredient, p: Pick<CostParams, "vatRegime">): Decimal | null {

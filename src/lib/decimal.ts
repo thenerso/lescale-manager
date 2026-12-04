@@ -26,4 +26,4 @@ export function num(v: Num, digits = 2): string {
 }
 
 /** Chaîne propre pour stockage `numeric`. */
-export const s = (v: Decimal | number | string) => D(v).toString();
+export const s = (v: Decimal.Value) => D(v).toString();

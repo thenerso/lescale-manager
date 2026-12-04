@@ -53,6 +53,8 @@ describe("Bangkok", () => {
     // poivrons : rendement de lot inconnu → signalé, pas inventé
     expect(plan.warnings.some((w) => w.includes("Poivrons cuits") && w.includes("rendement"))).toBe(true);
     expect(plan.requirements.find((r) => r.ingredientId === "pcrus")).toBeUndefined();
+    // coût incomplet → jamais présenté comme complet (pas de marge gonflée)
+    expect(plan.costComplete).toBe(false);
   });
 
   it("le stock de préparation réduit ce qu'il faut produire", () => {

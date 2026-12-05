@@ -12,7 +12,9 @@ export function makeDb(url = process.env.DATABASE_URL) {
   return { client, db: drizzle(client, { schema }) };
 }
 
-const conn = globalForDb.pg ?? makeDb().client;
+// Connexion paresseuse : aucune connexion n'est ouverte à l'import (le build fonctionne sans base).
+// Sans DATABASE_URL, la première requête échoue ; le démarrage (scripts/migrate.mjs) le signale clairement.
+const conn = globalForDb.pg ?? makeDb(process.env.DATABASE_URL || "postgres://non-configure@127.0.0.1:1/non_configure").client;
 if (process.env.NODE_ENV !== "production") globalForDb.pg = conn;
 
 export const db = drizzle(conn, { schema });

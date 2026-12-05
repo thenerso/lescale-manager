@@ -13,7 +13,7 @@ const attempts = new Map<string, { n: number; until: number }>();
 async function openSession(u: typeof users.$inferSelect) {
   const [est] = await db.select().from(establishments).where(eq(establishments.companyId, u.companyId)).limit(1);
   const token = await signSession({ uid: u.id, cid: u.companyId, eid: est.id, role: u.role, name: u.name });
-  (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 7 });
+  (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false", path: "/", maxAge: 60 * 60 * 24 * 7 });
 }
 
 export async function login(_: unknown, form: FormData) {

@@ -56,7 +56,8 @@ const env = { ...process.env, DATABASE_URL: `postgres://postgres:${encodeURIComp
 const mig = spawnSync(process.execPath, [path.join(root, "scripts", "migrate.mjs")], { cwd: root, env, stdio: "inherit" });
 if (mig.status !== 0) { stopDb(); process.exit(1); }
 
-const ips = Object.values(networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => i.address);
+const ips = Object.values(networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => i.address)
+  .sort((a, b) => Number(!a.startsWith("192.168.")) - Number(!b.startsWith("192.168.")));
 console.log(`\n  Ouvrir sur ce PC :        http://localhost:${APP_PORT}`);
 for (const ip of ips) console.log(`  Téléphone (même Wi-Fi) :  http://${ip}:${APP_PORT}`);
 console.log("\n  Laissez cette fenêtre ouverte. Fermez-la (ou Ctrl+C) pour arrêter.\n");

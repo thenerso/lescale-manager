@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/migrate.mjs && next start -p ${PORT:-3000}",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx src/db/migrate.ts",
+    "db:migrate": "node scripts/migrate.mjs",
     "db:seed": "tsx src/db/seed.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
@@ -49,5 +49,8 @@
     "typescript": "^5",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

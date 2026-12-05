@@ -6,7 +6,9 @@ const globalForDb = globalThis as unknown as { pg?: ReturnType<typeof postgres> 
 
 export function makeDb(url = process.env.DATABASE_URL) {
   if (!url) throw new Error("DATABASE_URL manquant : configurez la base de données (voir Docs/DEPLOYMENT.md).");
-  const client = postgres(url, { max: 10 });
+  const local = /localhost|127\.0\.0\.1/.test(url);
+  // prepare:false = compatible avec le pooler Supabase (mode transaction) ; SSL obligatoire hors local.
+  const client = postgres(url, { max: Number(process.env.DB_POOL_MAX ?? 5), prepare: false, ssl: local ? false : "require", onnotice: () => {} });
   return { client, db: drizzle(client, { schema }) };
 }
 

@@ -9,7 +9,7 @@ if not exist .next\BUILD_ID (
   echo Preparation de l'application...
   call npm run build || goto erreur
 )
-start "" /b cmd /c "timeout /t 12 >nul & start http://localhost:3000"
+start "" /b cmd /c "timeout /t 12 >nul & start http://localhost:3100"
 call npm run local
 goto fin
 :erreur

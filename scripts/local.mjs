@@ -29,7 +29,8 @@ if (existsSync(hydrate)) spawnSync(process.execPath, [hydrate], { stdio: "ignore
 const keep = (file, make) => { const f = path.join(dataDir, file); if (existsSync(f)) return readFileSync(f, "utf8").trim(); const v = make(); writeFileSync(f, v); return v; };
 const secret = keep("cle-secrete.txt", () => randomBytes(48).toString("base64url"));
 const pgPassword = keep("mot-de-passe-base.txt", () => randomBytes(24).toString("base64url"));
-const tool = (name, args) => spawnSync(path.join(bin, name + exe), args, { encoding: "utf8" });
+// stdio "ignore" pour pg_ctl : sous Windows, le serveur hérite des canaux de sortie et bloquerait l'attente.
+const tool = (name, args, quiet = false) => spawnSync(path.join(bin, name + exe), args, quiet ? { stdio: "ignore", windowsHide: true } : { encoding: "utf8", windowsHide: true });
 
 console.log("L'ESCALE Manager — démarrage de la base de données…");
 if (!existsSync(path.join(pgDir, "PG_VERSION"))) {
@@ -39,10 +40,10 @@ if (!existsSync(path.join(pgDir, "PG_VERSION"))) {
   unlinkSync(pw);
   if (r.status !== 0) { console.error("Création de la base impossible :\n" + r.stderr); process.exit(1); }
 }
-const ctl = (...a) => tool("pg_ctl", ["-D", pgDir, ...a]);
+const ctl = (...a) => tool("pg_ctl", ["-D", pgDir, ...a], true);
 if (ctl("status").status !== 0) {
   const r = ctl("-w", "-t", "60", "-l", path.join(dataDir, "postgres.log"), "-o", `-p ${PG_PORT} -h 127.0.0.1`, "start");
-  if (r.status !== 0) { console.error("La base de données n'a pas démarré. Détails : donnees-locales/postgres.log\n" + r.stdout + r.stderr); process.exit(1); }
+  if (r.status !== 0) { console.error("La base de données n'a pas démarré. Détails : donnees-locales/postgres.log"); process.exit(1); }
 }
 const stopDb = () => ctl("-m", "fast", "-w", "stop");
 

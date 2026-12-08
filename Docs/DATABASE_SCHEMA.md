@@ -17,6 +17,7 @@ Source : `src/db/schema.ts` · migrations : `drizzle/` (générées par `npm run
 | production_plans, production_plan_lines, productions | planification de service et lots produits |
 | sales, sale_lines | ventes : coût de revient figé (`cost_snapshot_ht`, `unit_cost_ht`) ; `client_id` UNIQUE |
 | sumup_transactions, sumup_state | paiements importés de SumUp (`sumup_id` UNIQUE = import idempotent ; `net_amount` = encaissé après remboursement) ; état de la synchronisation. La clé API n'est jamais en base |
+| opportunities | demandes de food trucks repérées sur Internet ou saisies à la main ; (`company_id`, `source_url`, `title`) UNIQUE = une nouvelle recherche met la fiche à jour sans toucher au suivi (`status`, `notes`) |
 | import_runs | rapports d'import |
 
 Conventions : montants `numeric(14,4)`, coûts unitaires `numeric(16,8)`, quantités en unité de base, UUID partout.

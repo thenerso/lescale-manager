@@ -22,6 +22,9 @@
 
 La page Encaissements montre les montants du jour, de la semaine et du mois, le ticket moyen, les heures d'affluence et les moyens de paiement ; le tableau de bord inclut ces paiements dans le chiffre d'affaires. L'import ne modifie rien chez SumUp.
 
+## Demandes de food trucks
+La page **Demandes** liste les appels à food trucks repérés en Wallonie (événements, emplacements communaux, plateformes de réservation), avec dates, conditions, contact et lien vers l'annonce. Pour chaque fiche, indiquez votre suivi (à contacter, candidature envoyée, acceptée, refusée, écartée) et vos notes. Les demandes reçues par téléphone s'ajoutent en bas de page. Vérifiez toujours les informations auprès de l'organisateur. La liste se complète en redemandant une recherche.
+
 ## Équipe
 Paramètres › Équipe : créez un compte **Équipier** (stocks, production, inventaire — sans finances) ou **Responsable** (+ recettes, fournisseurs).
 

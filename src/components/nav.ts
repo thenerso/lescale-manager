@@ -3,6 +3,7 @@ export type NavItem = { href: string; label: string; icon: string; perm: Permiss
 export const NAV: { section: string; items: NavItem[] }[] = [
   { section: "Pilotage", items: [{ href: "/", label: "Tableau de bord", icon: "LayoutDashboard", perm: "dashboard.view", mobile: true },
     { href: "/encaissements", label: "Encaissements", icon: "CreditCard", perm: "dashboard.view" },
+    { href: "/demandes", label: "Demandes", icon: "Megaphone", perm: "dashboard.view" },
   ] },
   { section: "Cuisine", items: [
     { href: "/stocks", label: "Stocks", icon: "Boxes", perm: "stock.view", mobile: true },

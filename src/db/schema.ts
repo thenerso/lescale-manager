@@ -384,6 +384,35 @@ export const sumupState = pgTable("sumup_state", {
   lastCount: integer("last_count").notNull().default(0),
 });
 
+/* ---------- Demandes de food trucks (prospection) ---------- */
+/**
+ * Appels à food trucks repérés sur Internet (événements, emplacements communaux, plateformes) ou saisis à la main.
+ * Une recherche ultérieure met à jour la fiche (même source + même titre) sans toucher au suivi (`status`, `notes`).
+ */
+export const opportunities = pgTable("opportunities", {
+  id: id(),
+  companyId: uuid("company_id").notNull().references(() => companies.id),
+  title: text("title").notNull(),
+  kind: text("kind").notNull().default("evenement"), // evenement, emplacement, marche, plateforme, prive
+  organizer: text("organizer"),
+  city: text("city"),
+  province: text("province"),
+  startsOn: date("starts_on"),
+  endsOn: date("ends_on"),
+  deadline: date("deadline"),
+  details: text("details"),
+  conditions: text("conditions"),
+  contact: text("contact"),
+  sourceUrl: text("source_url"),
+  sourceName: text("source_name"),
+  status: text("status").notNull().default("nouvelle"), // nouvelle, a_contacter, candidature, acceptee, refusee, ecartee
+  notes: text("notes"),
+  origin: text("origin").notNull().default("recherche"), // recherche, manuel
+  foundAt: timestamp("found_at", { withTimezone: true }).notNull().defaultNow(),
+  checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: updatedAt(),
+}, (t) => [uniqueIndex("opportunity_source_uq").on(t.companyId, t.sourceUrl, t.title), index("opportunity_status_idx").on(t.companyId, t.status)]);
+
 /* ---------- Imports ---------- */
 export const importRuns = pgTable("import_runs", {
   id: id(),

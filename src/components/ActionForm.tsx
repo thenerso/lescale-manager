@@ -7,7 +7,7 @@ export type ActionResult = { ok?: string; error?: string } | undefined;
 
 /** Formulaire relié à une action serveur : affiche succès/erreur lisibles, se réinitialise après succès. */
 export function ActionForm({ action, children, className = "", reset = true, submit, submitClass = "btn btn-primary" }: {
-  action: (prev: ActionResult, form: FormData) => Promise<ActionResult>; children: React.ReactNode; className?: string; reset?: boolean; submit?: string; submitClass?: string;
+  action: (prev: ActionResult, form: FormData) => Promise<ActionResult>; children?: React.ReactNode; className?: string; reset?: boolean; submit?: string; submitClass?: string;
 }) {
   const [state, run, pending] = useActionState(action, undefined);
   const ref = useRef<HTMLFormElement>(null);

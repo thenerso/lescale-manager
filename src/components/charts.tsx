@@ -10,6 +10,13 @@ export function PriceChart({ data, unit }: { data: { date: string; value: number
     <Line type="stepAfter" dataKey="value" stroke="var(--accent)" strokeWidth={2.2} dot={{ r: 3, fill: "var(--accent)" }} /></LineChart></ResponsiveContainer>;
 }
 
+export function HourBars({ data }: { data: { h: string; total: number; n: number }[] }) {
+  return <ResponsiveContainer><BarChart data={data} margin={{ left: 0, right: 8, top: 8 }}><CartesianGrid stroke="var(--line-2)" vertical={false} />
+    <XAxis dataKey="h" {...axis} interval="preserveStartEnd" /><YAxis {...axis} width={44} />
+    <Tooltip {...tip} cursor={{ fill: "var(--surface-2)" }} formatter={(v, _n, p) => [`${Number(v).toLocaleString("fr-BE", { style: "currency", currency: "EUR" })} · ${(p as { payload?: { n?: number } }).payload?.n ?? 0} paiement(s)`, "Encaissé"]} />
+    <Bar dataKey="total" fill="var(--accent)" radius={[6, 6, 0, 0]} maxBarSize={28} /></BarChart></ResponsiveContainer>;
+}
+
 export function MarginBars({ data, threshold }: { data: { name: string; foodCostPct: number; margin: number }[]; threshold: number }) {
   return <ResponsiveContainer><BarChart data={data} layout="vertical" margin={{ left: 8, right: 24 }}><CartesianGrid stroke="var(--line-2)" horizontal={false} />
     <XAxis type="number" {...axis} unit=" %" /><YAxis type="category" dataKey="name" {...axis} width={110} />

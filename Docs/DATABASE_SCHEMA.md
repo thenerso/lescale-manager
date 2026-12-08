@@ -16,6 +16,7 @@ Source : `src/db/schema.ts` · migrations : `drizzle/` (générées par `npm run
 | recipes, recipe_lines, recipe_versions | fiches techniques ; chaque modification archive la version précédente |
 | production_plans, production_plan_lines, productions | planification de service et lots produits |
 | sales, sale_lines | ventes : coût de revient figé (`cost_snapshot_ht`, `unit_cost_ht`) ; `client_id` UNIQUE |
+| sumup_transactions, sumup_state | paiements importés de SumUp (`sumup_id` UNIQUE = import idempotent ; `net_amount` = encaissé après remboursement) ; état de la synchronisation. La clé API n'est jamais en base |
 | import_runs | rapports d'import |
 
 Conventions : montants `numeric(14,4)`, coûts unitaires `numeric(16,8)`, quantités en unité de base, UUID partout.

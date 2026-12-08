@@ -348,6 +348,42 @@ export const saleLines = pgTable("sale_lines", {
   unitCostHt: money("unit_cost_ht").notNull(),
 });
 
+/* ---------- Encaissements SumUp ---------- */
+/**
+ * Paiements importés depuis SumUp (terminal, espèces saisies dans l'application SumUp…).
+ * `sumup_id` UNIQUE = import idempotent. `net_amount` = montant encaissé après remboursement
+ * (0 pour un paiement échoué, annulé ou une ligne de remboursement).
+ */
+export const sumupTransactions = pgTable("sumup_transactions", {
+  id: id(),
+  establishmentId: uuid("establishment_id").notNull().references(() => establishments.id),
+  sumupId: text("sumup_id").notNull().unique(),
+  transactionCode: text("transaction_code"),
+  amount: money("amount").notNull(),
+  refundedAmount: money("refunded_amount").notNull().default("0"),
+  netAmount: money("net_amount").notNull(),
+  currency: text("currency").notNull().default("EUR"),
+  status: text("status").notNull(),
+  type: text("type").notNull().default("PAYMENT"),
+  paymentType: text("payment_type"),
+  entryMode: text("entry_mode"),
+  cardType: text("card_type"),
+  summary: text("summary"),
+  paidAt: timestamp("paid_at", { withTimezone: true }).notNull(),
+  importedAt: timestamp("imported_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("sumup_tx_paid_idx").on(t.establishmentId, t.paidAt)]);
+
+/** État de la synchronisation SumUp : une ligne par établissement. La clé API n'est jamais stockée en base. */
+export const sumupState = pgTable("sumup_state", {
+  id: id(),
+  establishmentId: uuid("establishment_id").notNull().references(() => establishments.id).unique(),
+  merchantCode: text("merchant_code"),
+  lastSyncAt: timestamp("last_sync_at", { withTimezone: true }),
+  lastOkAt: timestamp("last_ok_at", { withTimezone: true }),
+  lastError: text("last_error"),
+  lastCount: integer("last_count").notNull().default(0),
+});
+
 /* ---------- Imports ---------- */
 export const importRuns = pgTable("import_runs", {
   id: id(),

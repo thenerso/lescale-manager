@@ -15,6 +15,13 @@
 - **Food cost** : classement des produits, alertes, prix conseillé ; **simulateur** dans chaque fiche complète.
 - **Recherche** : Ctrl/Cmd + K.
 
+## Paiements SumUp
+1. Sur me.sumup.com : Paramètres › Pour les développeurs › Clés API › Créer, puis copier la clé secrète.
+2. Créer le fichier `donnees-locales/sumup-cle.txt` dans le dossier de l'application et y coller la clé sur la première ligne.
+3. Ouvrir **Encaissements** › « Synchroniser maintenant ». Ensuite l'import se fait seul toutes les 5 minutes tant que l'application tourne.
+
+La page Encaissements montre les montants du jour, de la semaine et du mois, le ticket moyen, les heures d'affluence et les moyens de paiement ; le tableau de bord inclut ces paiements dans le chiffre d'affaires. L'import ne modifie rien chez SumUp.
+
 ## Équipe
 Paramètres › Équipe : créez un compte **Équipier** (stocks, production, inventaire — sans finances) ou **Responsable** (+ recettes, fournisseurs).
 

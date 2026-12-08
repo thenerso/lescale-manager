@@ -21,7 +21,7 @@ export function Simulator(p: { foodCost: string; packaging: string; variable: st
   const fcp = ht.gt(0) ? food.div(ht) : new Decimal(0);
   const monthly = margin.mul(n(units));
   return (
-    <section className="card overflow-hidden rise">
+    <section className="card overflow-hidden">
       <div className="border-b border-line px-5 py-4"><h2 className="font-display text-lg">Simulateur</h2><p className="text-xs text-ink-3">Testez un prix ou une hausse des matières. Rien n&rsquo;est enregistré.</p></div>
       <div className="grid grid-cols-2 gap-3 p-5">
         <div><label className="label">Prix TTC (€)</label><input className="input" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} /></div>

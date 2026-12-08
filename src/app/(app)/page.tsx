@@ -8,6 +8,7 @@ import { stockSummary } from "@/server/stock";
 import { loadIngredients } from "@/server/catalog";
 import { PageHeader, Stat, Section, Empty, Icon } from "@/components/ui";
 import { RevenueChart } from "@/components/RevenueChart";
+import { ProgressBar, Reveal, Stagger } from "@/components/motion";
 import { eur, pct, D, num } from "@/lib/decimal";
 
 export const metadata = { title: "Tableau de bord" };
@@ -60,31 +61,31 @@ export default async function Dashboard() {
       subtitle={noSales ? "Aucune vente n'est encore enregistrée : les indicateurs commerciaux restent à zéro tant que la caisse n'est pas utilisée. Aucune donnée n'est inventée." : "Voici l'état de L'ESCALE en temps réel."}
       actions={<><Link href="/production" className="btn btn-primary"><Icon name="ChefHat" className="size-4" />Préparer un service</Link><Link href="/stocks#reception" className="btn btn-ghost"><Icon name="PackagePlus" className="size-4" />Réception</Link></>} />
 
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <Stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <Stat label="CA du jour (TTC)" value={eur(today.ttc)} hint={`${today.n} vente(s)`} icon="Sun" />
       <Stat label="CA de la semaine" value={eur(wk.ttc)} hint={`${wk.n} vente(s)`} icon="CalendarDays" />
-      <Stat label="CA du mois" value={eur(mo.ttc)} hint={evol ? `${evol.gte(0) ? "+" : ""}${num(evol.mul(100), 1)} % vs mois précédent` : "pas de comparaison disponible"} icon="CalendarRange" tone={evol ? (evol.gte(0) ? "good" : "bad") : undefined} />
+      <Stat label="CA du mois" value={eur(mo.ttc)} hint={evol ? `${evol.gte(0) ? "+" : ""}${num(evol.mul(100), 1)} % vs mois précédent` : "pas de comparaison disponible"} icon="CalendarRange" featured />
       <Stat label="CA de l'année" value={eur(yr.ttc)} hint={`${yr.n} vente(s)`} icon="TrendingUp" />
-    </div>
+    </Stagger>
 
     <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-      <div className="card p-6 rise">
+      <Reveal className="card p-6">
         <div className="flex items-start justify-between"><div><div className="text-sm font-semibold text-ink-2">Objectif mensuel</div><div className="num mt-2 font-display text-4xl">{eur(mo.ttc, 0)} <span className="text-xl text-ink-3">/ {eur(target, 0)}</span></div></div>
           <div className="num font-display text-3xl text-accent">{pct(progress, 0)}</div></div>
-        <div className="mt-5 h-3 overflow-hidden rounded-full bg-surface-2"><div className="h-full rounded-full bg-brand transition-all" style={{ width: `${Math.min(100, progress.mul(100).toNumber())}%` }} /></div>
+        <ProgressBar className="mt-5" value={progress.mul(100).toNumber()} />
         <div className="mt-6 grid grid-cols-3 gap-4 text-sm">
           <div><div className="text-ink-3">Marge brute (mois)</div><div className="num mt-1 font-display text-xl text-good">{eur(margin)}</div></div>
           <div><div className="text-ink-3">Ticket moyen</div><div className="num mt-1 font-display text-xl">{mo.n ? eur(D(mo.ttc).div(mo.n)) : "—"}</div><div className="text-xs text-ink-3">cible {eur(s.averageTicketTarget)}</div></div>
           <div><div className="text-ink-3">TVA estimée (mois)</div><div className="num mt-1 font-display text-xl">{eur(vat)}</div><div className="text-xs text-ink-3">{s.vatRegime === "franchise" ? "régime de franchise" : "régime assujetti"}</div></div>
         </div>
         <div className="mt-6 h-44">{daily.length ? <RevenueChart data={daily} /> : <div className="grid h-full place-items-center rounded-xl border border-dashed border-line text-sm text-ink-3">Le graphique des ventes apparaîtra dès la première vente.</div>}</div>
-      </div>
-      <div className="grid grid-cols-2 gap-4">
+      </Reveal>
+      <Stagger className="grid grid-cols-2 gap-4">
         <Stat label="Clients (mois)" value={mo.n} icon="Users" />
         <Stat label="Galettes / crêpes" value={`${cat("salee")} / ${cat("sucree")}`} hint="vendues ce mois" icon="CookingPot" />
         <Stat label="Food cost moyen" value={pct(avgFc)} hint={`théorique · ${complete.length} fiche(s) complète(s)`} icon="Percent" tone={avgFc?.gt(D(s.foodCostAlertPct).div(100)) ? "bad" : undefined} href="/food-cost" />
         <Stat label="Trésorerie de départ" value={eur(s.startingCash, 0)} hint="paramètre · suivi réel au module finances" icon="Landmark" href="/parametres" />
-      </div>
+      </Stagger>
     </div>
 
     <div className="mt-6 grid gap-6 lg:grid-cols-3">

@@ -7,6 +7,7 @@ import { loadIngredients, loadSettings } from "@/server/catalog";
 import { stockSummary } from "@/server/stock";
 import { PageHeader, Section, Stat, Icon, Empty } from "@/components/ui";
 import { ActionForm } from "@/components/ActionForm";
+import { Stagger } from "@/components/motion";
 import { eur, D } from "@/lib/decimal";
 import { human, UNITS, UNIT_LABEL, type BaseUnit } from "@/lib/units";
 import { receiveAction, lossAction } from "./actions";
@@ -30,12 +31,12 @@ export default async function StocksPage({ searchParams }: { searchParams: Promi
   return (<>
     <PageHeader eyebrow="Cuisine" title="Stocks" subtitle="Le stock est calculé à partir des mouvements réels. Sorties en FEFO : la date limite la plus proche part en premier."
       actions={<><Link href="/stocks/inventaire" className="btn btn-primary btn-lg"><Icon name="ClipboardCheck" className="size-5" />Inventaire rapide</Link><Link href="/stocks/mouvements" className="btn btn-ghost btn-lg"><Icon name="History" className="size-5" />Mouvements</Link></>} />
-    <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <Stat label="Valeur du stock (HT)" value={eur(value)} icon="Coins" />
+    <Stagger className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <Stat label="Valeur du stock (HT)" value={eur(value)} icon="Coins" featured />
       <Stat label="Articles en stock" value={inStock.length} icon="Boxes" hint={`sur ${ings.length} articles`} />
       <Stat label="Sous le minimum" value={low.length} tone={low.length ? "bad" : "good"} icon="TrendingDown" />
       <Stat label={`DLC ≤ ${settings.expiryAlertDays} j`} value={expiring.length} tone={expiring.length ? "warn" : "good"} icon="CalendarClock" />
-    </div>
+    </Stagger>
     <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
       <Section title="État du stock">
         {inStock.length === 0 ? <div className="p-5"><Empty title="Stock vide" icon="Package">Enregistrez votre première réception avec le formulaire. Le stock ne peut jamais être saisi « à la main » sans mouvement tracé.</Empty></div> :

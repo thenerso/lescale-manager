@@ -1,9 +1,13 @@
 # Design system
 
 - **Couleurs** : bleu marine `#19354A` (marque), beige crème `#F5EFE4`, blanc cassé `#FAF8F3` (fond), bleu secondaire `#53758D` (accent), vert discret (positif), rouge doux (alertes), ambre (à compléter). **Aucun doré.**
-- **Mode sombre** : variables CSS inversées (`.dark`), choix mémorisé ; suit le système par défaut.
+- **Mode sombre** : thème « verre bleu nuit » (`.dark`) — panneaux translucides bleutés sur une ambiance bleue animée, accent bleu `#2F6BFF` (boutons en pilule, graphiques, carte vedette), vert vif pour le positif, pastille de navigation grise (`--nav-pill`) ; le logo garde crème/marine (`--logo-*`). Choix mémorisé ; suit le système par défaut.
 - **Typographie** : Fraunces (titres, chiffres clés — caractère éditorial), Manrope (interface), chiffres tabulaires. Polices auto-hébergées (aucun appel externe).
 - **Composants** (`globals.css`, `components/ui.tsx`) : `card`, `btn` / `btn-lg` (56 px, utilisable en service), `input`, `chip-good|bad|warn|muted`, `table`, `Stat`, `Section`, `Empty`, `Todo`.
 - **Navigation** : menu latéral (ordinateur), barre basse + menu (téléphone), recherche globale Ctrl/Cmd + K.
 - **Logo** : marque typographique provisoire (`components/Logo.tsx`) — le vrai logo de lescale.be n'a pas pu être téléchargé depuis l'environnement de développement. Déposer `public/logo.png` et l'utiliser dans `Logo.tsx`.
 - **Impression** : `@media print` masque la navigation (fiches de production, fiches techniques).
+- **Animations** (Framer Motion, `components/motion.tsx`) : entrée de page (`template.tsx`), apparition en cascade des cartes (`Stagger`, `Reveal`), compteurs (`CountUp`), barre d'objectif (`ProgressBar`), indicateur de navigation glissant, tiroir mobile, palette de recherche, messages de formulaire (`Notice`). Mouvements courts (≤ 0,5 s), désactivés si le système demande de réduire les animations ; `[data-m]` reste imprimable. Squelette de chargement : `(app)/loading.tsx`.
+- **Verre dépoli** : fond d'ambiance fixe (`body::before`, variables `--glow-*`), surfaces translucides `card` / `glass` (`--glass`, flou d'arrière-plan), `glass-strong` pour les panneaux qui doivent rester très lisibles (recherche, barre basse), `card-accent` (`<Stat featured />`) pour l'indicateur principal d'une page. Menu latéral et barre basse flottants. Sur ordinateur, le contenu repose sur une grande plaque de verre (`panel`).
+- **Effets** (`components/effects.tsx`) : halos d'ambiance qui dérivent (`Ambience`, remplace l'ancien fond fixe), reflet sous le pointeur sur les cartes (`Spotlight` + `.card:hover`), cartes `Stat` inclinables, titre de page mot à mot (`TitleReveal`), reflet au survol du bouton principal, barre de progression de défilement (`ScrollProgress`).
+- **Effet hiver** : neige sur canevas (`Snow`), activée par défaut, bouton flocon dans le menu (choix mémorisé, clé `neige`), coupée si le système demande de réduire les animations, jamais imprimée.
